@@ -1,7 +1,7 @@
 {
   "rso.options.group.pages": "Pages",
   "rso.options.hidden_pages.name": "Visible pages",
-  "rso.options.hidden_pages.tooltip": "Choose which mods show their pages here. Hidden pages come back if this mod is removed.",
+  "rso.options.hidden_pages.tooltip": "Choose which mods show their pages here. Hidden pages come back if this mod is removed or when their ID is deleted from hiddenMods in config/reeses_sodium_options.json (the only way back if this page is hidden).",
   "rso.hidden_pages.title": "Visible pages",
   "rso.hidden_pages.shown": "%s: Shown",
   "rso.hidden_pages.hidden": "%s: Hidden",

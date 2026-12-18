@@ -18,7 +18,7 @@ import java.util.Set;
  * mod is removed or when the mod ID is taken out of {@code hiddenMods} in the config file.
  */
 public class HiddenPagesScreen extends Screen {
-    private static final Set<String> ALWAYS_SHOWN = Set.of("sodium", "reeses-sodium-options", "reeses_sodium_options");
+    private static final Set<String> ALWAYS_SHOWN = Set.of("sodium");
     private static final int BUTTON_WIDTH = 200;
     private static final int BUTTON_HEIGHT = 20;
     private static final int ROW_SPACING = 24;
