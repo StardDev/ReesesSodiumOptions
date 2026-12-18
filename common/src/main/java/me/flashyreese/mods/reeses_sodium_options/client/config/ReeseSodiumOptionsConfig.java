@@ -24,6 +24,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class ReeseSodiumOptionsConfig {
     static final StorageEventHandler STORAGE_HANDLER = ReeseSodiumOptionsConfig::writeToDisk;
@@ -85,6 +87,10 @@ public final class ReeseSodiumOptionsConfig {
             config = new ConfigData();
             moveCorruptConfig();
         }
+    }
+
+    public static void save() {
+        writeToDisk();
     }
 
     private static void writeToDisk() {
@@ -186,6 +192,7 @@ public final class ReeseSodiumOptionsConfig {
         private boolean resetButtonOverlay = true;
         private boolean undoButtonOverlay = true;
         private boolean alwaysShowActionButtons = false;
+        private List<String> hiddenMods = new ArrayList<>();
 
         public boolean isEnabled() {
             return this.enabled;
@@ -379,7 +386,21 @@ public final class ReeseSodiumOptionsConfig {
             this.alwaysShowActionButtons = alwaysShowActionButtons;
         }
 
+        public boolean isModHidden(String configId) {
+            return this.hiddenMods.contains(configId);
+        }
+
+        public void setModHidden(String configId, boolean hidden) {
+            this.hiddenMods.remove(configId);
+            if (hidden) {
+                this.hiddenMods.add(configId);
+            }
+        }
+
         private ConfigData validate() {
+            if (this.hiddenMods == null) {
+                this.hiddenMods = new ArrayList<>();
+            }
             if (this.tabHeaderCollapseMode == null) {
                 this.tabHeaderCollapseMode = DEFAULT_TAB_HEADER_COLLAPSE_MODE;
             }

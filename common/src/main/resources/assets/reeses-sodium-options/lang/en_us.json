@@ -1,5 +1,11 @@
 {
-  "rso.search_bar_empty": "Search options...",
+  "rso.options.group.pages": "Pages",
+  "rso.options.hidden_pages.name": "Visible pages",
+  "rso.options.hidden_pages.tooltip": "Choose which mods show their pages here. Hidden pages come back if this mod is removed.",
+  "rso.hidden_pages.title": "Visible pages",
+  "rso.hidden_pages.shown": "%s: Shown",
+  "rso.hidden_pages.hidden": "%s: Hidden",
+  "rso.hidden_pages.empty": "No other mod adds pages.",  "rso.search_bar_empty": "Search options...",
   "rso.narration.collapsed": "collapsed",
   "rso.narration.expanded": "expanded",
   "rso.narration.option_unavailable": "This option is unavailable",

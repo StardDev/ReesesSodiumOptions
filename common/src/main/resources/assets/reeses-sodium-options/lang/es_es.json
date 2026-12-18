@@ -1,5 +1,11 @@
 {
-  "rso.search_bar_empty": "Buscar...",
+  "rso.options.group.pages": "Páginas",
+  "rso.options.hidden_pages.name": "Páginas visibles",
+  "rso.options.hidden_pages.tooltip": "Elige qué mods muestran sus páginas aquí. Las páginas ocultas vuelven si se quita este mod.",
+  "rso.hidden_pages.title": "Páginas visibles",
+  "rso.hidden_pages.shown": "%s: Visible",
+  "rso.hidden_pages.hidden": "%s: Oculta",
+  "rso.hidden_pages.empty": "Ningún otro mod añade páginas.",  "rso.search_bar_empty": "Buscar...",
   "modmenu.summaryTranslation.reeses-sodium-options": "Sustituye la Pantalla de Opciones de Sodium",
   "modmenu.descriptionTranslation.reeses-sodium-options": "Sustituye la pantalla de opciones de Sodium con la intención de mejorar la experiencia de usuario."
 }

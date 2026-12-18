@@ -352,6 +352,7 @@ public class SodiumVideoOptionsScreen extends Screen implements ScreenPromptable
 
     private static List<ModOptions> getOrderedModOptions() {
         return ConfigManager.CONFIG.getModOptions().stream()
+                .filter(modOptions -> !HiddenPagesScreen.isHidden(modOptions))
                 .sorted((left, right) -> Boolean.compare(isOwnConfig(left), isOwnConfig(right)))
                 .toList();
     }

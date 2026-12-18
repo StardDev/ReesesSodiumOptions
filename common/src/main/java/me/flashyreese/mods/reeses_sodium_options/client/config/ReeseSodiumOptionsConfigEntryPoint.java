@@ -1,10 +1,12 @@
 package me.flashyreese.mods.reeses_sodium_options.client.config;
 
+import me.flashyreese.mods.reeses_sodium_options.client.gui.HiddenPagesScreen;
 import net.caffeinemc.mods.sodium.api.config.ConfigEntryPoint;
 import net.caffeinemc.mods.sodium.api.config.structure.ConfigBuilder;
 import net.caffeinemc.mods.sodium.api.config.structure.OptionBuilder;
 import net.caffeinemc.mods.sodium.api.config.structure.OptionGroupBuilder;
 import net.caffeinemc.mods.sodium.api.config.structure.OptionPageBuilder;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.Util;
@@ -30,6 +32,7 @@ public class ReeseSodiumOptionsConfigEntryPoint implements ConfigEntryPoint {
                 .addOptionGroup(this.createGeneralOptions(builder))
                 .addOptionGroup(this.createAppearanceOptions(builder))
                 .addOptionGroup(this.createBehaviorOptions(builder))
+                .addOptionGroup(this.createPagesOptions(builder))
                 .addOptionGroup(this.createSupportOptions(builder));
     }
 
@@ -237,6 +240,15 @@ public class ReeseSodiumOptionsConfigEntryPoint implements ConfigEntryPoint {
                         false,
                         false
                 ));
+    }
+
+    private OptionGroupBuilder createPagesOptions(ConfigBuilder builder) {
+        return builder.createOptionGroup()
+                .setName(Component.translatable("rso.options.group.pages"))
+                .addOption(builder.createExternalButtonOption(this.optionId("hidden_pages"))
+                        .setName(Component.translatable("rso.options.hidden_pages.name"))
+                        .setTooltip(Component.translatable("rso.options.hidden_pages.tooltip"))
+                        .setScreenConsumer(screen -> Minecraft.getInstance().setScreen(new HiddenPagesScreen(screen))));
     }
 
     private OptionGroupBuilder createSupportOptions(ConfigBuilder builder) {
